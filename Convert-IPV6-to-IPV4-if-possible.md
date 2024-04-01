@@ -4,6 +4,28 @@ This small piece of code will allow you to get IPV4 from IPV6
 
 helper/ip.js
 ```js
+
+const parseIpv6 = (ip6str) => {
+  const str = ip6str.toString();
+  const ar = [];
+  for (var i = 0; i < 8; i++) ar[i] = 0;
+  if (str === '::') return ar;
+  const sar = str.split(':');
+  let slen = sar.length;
+  if (slen > 8) slen = 8;
+  let j = 0;
+  i = 0
+  for (i = 0; i < slen; i++) {
+    if (i && sar[i] === '') {
+      j = 9 - slen + i;
+      continue;
+    }
+    ar[j] = parseInt(`0x0${sar[i]}`);
+    j++;
+  }
+  return ar;
+}
+
 exports.convertIpv6toIpv4 = function(ip, force = false) {
   if (this.isValidIpv4(ip)){
     return ip;
