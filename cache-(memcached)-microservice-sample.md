@@ -1,5 +1,5 @@
 
-```
+```js
 // services/cache.service.js
 const { Service } = require('moleculer');
 const MemCached = require('memcached');
